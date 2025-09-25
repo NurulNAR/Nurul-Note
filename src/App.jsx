@@ -13,7 +13,6 @@ export default function App() {
     if (!raw) return defaultNotes;
     try {
       const parsed = JSON.parse(raw);
-      // If old format: { Work: [note, ...] }
       if (Array.isArray(Object.values(parsed)[0])) {
         return Object.fromEntries(
           Object.entries(parsed).map(([k, arr]) => [
@@ -22,7 +21,7 @@ export default function App() {
           ])
         );
       }
-      return parsed; // already new format
+      return parsed;
     } catch {
       return defaultNotes;
     }
